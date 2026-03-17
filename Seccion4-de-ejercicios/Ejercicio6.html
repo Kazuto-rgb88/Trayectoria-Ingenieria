@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Juego de Cartas</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1a1a2e; color: #e0e0e0; padding: 20px; }
+        .log-container { background-color: #16213e; border: 2px solid #0f3460; border-radius: 10px; padding: 20px; max-width: 800px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .line { margin-bottom: 8px; border-bottom: 1px solid #1b262c; padding-bottom: 4px; }
+        .important { color: #e94560; font-weight: bold; }
+        .success { color: #00d2d3; }
+        .info { color: #f9ca24; }
+    </style>
+</head>
+<body>
+    <div class="log-container" id="game-log">
+        <h2 style="text-align: center; color: #fff;">Simulador de Batalla</h2>
+    </div>
+
+    <script>
+        const log = document.getElementById('game-log');
+        function imprimir(mensaje, clase = "") {
+            log.innerHTML += `<div class="line ${clase}">> ${mensaje}</div>`;
+            console.log(mensaje);
+        }
+
+        // --- FUNCIÓN CONSTRUCTORA ---
+        function Carta(nombre, vida, tipo, ataques, debilidades) {
+            this.nombre = nombre;
+            this.puntosVida = vida;
+            this.tipo = tipo;
+            this.ataques = ataques; // Array de objetos { nombre, puntos, energia }
+            this.debilidades = debilidades;
+            this.energia = 0; // Inicia en 0
+
+            // MÉTODO 1: Añadir Energía
+            this.anadirEnergia = function(puntos) {
+                this.energia = this.energia + puntos;
+                imprimir(this.nombre + " ha ganado " + puntos + " de energía. Energía actual: " + this.energia, "info");
+            };
+
+            // MÉTODO 2: Recibir Ataque
+            this.recibirAtaque = function(puntosDaño) {
+                // Si ya está derrotada, no hace nada
+                if (this.puntosVida <= 0) {
+                    imprimir("Esta carta ha sido derrotada, no tiene puntos de vida, el ataque no se realizó.", "important");
+                    return false; // Avisamos que no se pudo procesar
+                }
+
+                // Restamos la vida
+                this.puntosVida = this.puntosVida - puntosDaño;
+                imprimir(this.nombre + " ha recibido " + puntosDaño + " de daño. Vida restante: " + this.puntosVida);
+
+                // Verificamos si murió con este golpe
+                if (this.puntosVida <= 0) {
+                    imprimir(this.nombre + " ha sido derrotado.", "important");
+                }
+                return true; // Ataque procesado con éxito
+            };
+
+            // MÉTODO 3: Atacar
+            this.atacar = function(objetivo, indiceAtaque) {
+                let miAtaque = this.ataques[indiceAtaque]; // extraemos el objeto específico que contiene el nombre, daño y energía de ese movimiento. Lo guardamos en miAtaque para no tener que escribir la ruta larga cada vez.
+
+                // 1. Verificamos que el ataque exista
+                if (!miAtaque) {
+                    imprimir("El ataque no existe.");
+                    return;
+                }
+
+                // 2. Verificamos energía
+                if (this.energia < miAtaque.energia) {
+                    imprimir(this.nombre + " no tiene suficiente energía para atacar.", "important");
+                    return;
+                }
+
+                // 3. Ejecutamos el ataque llamando al método del OBJETIVO
+                imprimir(this.nombre + " ataca con " + miAtaque.nombre + " causando " + miAtaque.puntos + " de daño.", "success");
+                
+                let exito = objetivo.recibirAtaque(miAtaque.puntos);
+
+                // 4. Si el ataque se realizó (el objetivo no estaba muerto ya), restamos energía
+                if (exito) {
+                    this.energia = this.energia - miAtaque.energia;
+                }
+            };
+        }
+
+        // --- ENTRADAS (Definición de cartas) ---
+
+        const carta1 = new Carta(
+            "Dragón de Fuego", 
+            100, 
+            "Fuego", 
+            [
+                { nombre: "Llamarada", puntos: 30, energia: 2 },
+                { nombre: "Golpe Ígneo", puntos: 50, energia: 3 }
+            ], 
+            "Agua"
+        );
+
+        const carta2 = new Carta(
+            "Serpiente Acuática", 
+            120, 
+            "Agua", 
+            [
+                { nombre: "Tsunami", puntos: 40, energia: 2 }
+            ], 
+            "Eléctrico"
+        );
+
+        // --- SALIDAS (La secuencia del ejercicio) ---
+
+        carta1.anadirEnergia(2);
+        carta1.atacar(carta2, 0); // Ataca con Llamarada
+
+        carta2.anadirEnergia(3);
+        carta2.atacar(carta1, 0); // Ataca con Tsunami
+
+        carta1.atacar(carta2, 1); // No tiene energía para Golpe Ígneo
+        
+        carta1.anadirEnergia(3);
+        carta1.atacar(carta2, 1); // Ataca con Golpe Ígneo
+
+        carta1.anadirEnergia(3);
+        carta1.atacar(carta2, 1); // Ataca con Golpe Ígneo (Derrota a Serpiente)
+
+        carta1.anadirEnergia(2);
+        carta1.atacar(carta2, 0); // Intenta atacar a un derrotado
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3 - Venta de Boletos</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; background-color: #f4f4f9; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .log { background: #222; color: #0f0; padding: 15px; border-radius: 5px; font-family: monospace; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Eventos</h1>
+        <p>Revisa la consola (F12) para ver el proceso de compra y cancelación de boletos.</p>
+        <div class="log" id="consola-simulada">
+            // Iniciando sistema...<br>
+        </div>
+    </div>
+
+    <script>
+        const output = document.getElementById('consola-simulada');
+        function print(texto) {
+            output.innerHTML += "> " + texto + "<br>";
+            console.log(texto);
+        }
+
+        // FUNCIÓN CONSTRUCTORA
+        function Evento(nombre, duracion, boletosDisponibles) {
+            this.nombre = nombre;
+            this.duracion = duracion;
+            this.boletosDisponibles = boletosDisponibles;
+
+            // MÉTODO: Mostrar Información
+            this.mostrarInformacion = function() {
+                print(`Evento: ${this.nombre} | Duración: ${this.duracion}h | Disponibles: ${this.boletosDisponibles}`);
+            };
+
+            // MÉTODO: Comprar Boleto
+            this.comprarBoleto = function(cantidad) {
+                if (cantidad > 5) {
+                    print(`ERROR: No puedes comprar más de 5 boletos por vez.`);
+                    return;
+                }
+                
+                if (this.boletosDisponibles >= cantidad) {
+                    this.boletosDisponibles -= cantidad;
+                    print(`COMPRA EXITOSA: Has comprado ${cantidad} boletos.`);
+                } else {
+                    print(`ERROR: Ya no hay boletos disponibles para esa cantidad.`);
+                }
+            };
+
+            // MÉTODO: Cancelar Boleto
+            this.cancelarBoleto = function(cantidad) {
+                this.boletosDisponibles += cantidad;
+                print(`CANCELACIÓN: Se han devuelto ${cantidad} boletos.`);
+            };
+        }
+
+        // --- PRUEBAS DEL EJERCICIO ---
+        
+        // 1. Definir evento con 50 boletos
+        const concierto = new Evento("Rock en Trujillo", 3, 50);
+
+        // 2. Mostrar información inicial
+        concierto.mostrarInformacion();
+
+        // 3. Comprar 3 boletos
+        concierto.comprarBoleto(3);
+
+        // 4. Mostrar información
+        concierto.mostrarInformacion();
+
+        // 5. Intentar comprar 6 boletos (Debe fallar por regla de 5 máx)
+        concierto.comprarBoleto(6);
+
+        // 6. Cancelar 2 boletos
+        concierto.cancelarBoleto(2);
+
+        // 7. Mostrar información final (Debería haber 49)
+        concierto.mostrarInformacion();
+
+    </script>
+</body>
+</html>

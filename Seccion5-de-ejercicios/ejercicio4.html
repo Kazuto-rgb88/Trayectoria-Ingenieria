@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio4</title>
+</head>
+<body>
+    <h1>Hola, bienvenidos al ejercicio número 4</h1>
+    <p>este es el contenido del ejercicio cuatro</p>
+    <script>
+        const array = [1, 2, 2, 3, 3, 4, 4, 5, 5];
+        function eliminarDuplicados(arr) {
+            let resultado = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (!resultado.includes(arr[i])) {
+                    resultado.push(arr[i]);
+                }
+            }
+            return resultado;
+        };
+        const arraySinDuplicados = eliminarDuplicados(array);
+        console.log(arraySinDuplicados);
+        // una mejor forma de resolver es así.
+        const arrayNuevo = [1, 2, 2, 3, 3, 4, 4, 5, 5];
+
+    function eliminarDuplicadosPro(arr) {
+    // 1. Creamos un "Set". Un Set es una estructura que NO permite repetidos por naturaleza.
+    // Al meterle el array, el Set automáticamente "escupe" los duplicados.
+    const miSetSinDuplicados = new Set(arr);
+
+    // 2. Convertimos el Set de nuevo a un Array usando el "Spread Operator" (...)
+    // que ya vimos en el ejercicio anterior.
+    const resultado = [...miSetSinDuplicados];
+
+    return resultado;
+    }
+
+    console.log(eliminarDuplicadosPro(array));
+    </script>
+</body>
+</html>

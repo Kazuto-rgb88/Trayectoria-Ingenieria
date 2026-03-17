@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio6</title>
+</head>
+<body>
+    <h1>Hola, bienvenido al ejercicio número 6</h1>
+    <p>este es el contenido del ejercicio 6</p>
+    <script>
+   /**
+ * Ejercicio 6: Aplicación para registrar boletos (Versión Blindada).
+ * Enfoque: Encapsulamiento y Seguridad de Datos.
+ */
+
+function Evento(nombre, duracion, boletosDisponibles) {
+    // VARIABLES PRIVADAS (Nadie desde fuera puede tocarlas)
+    let _nombre = nombre;
+    let _duracion = duracion;
+    let _boletosDisponibles = [...boletosDisponibles]; // Copia para evitar mutar el original
+    let _boletosRegistrados = [];
+
+    // MÉTODOS PÚBLICOS (La interfaz segura)
+    
+    // Método 1: Mostrar información
+    this.mostrarInformacion = function() {
+        console.log(`--- Evento: ${_nombre} ---`);
+        console.log(`Disponibles: [${_boletosDisponibles}]`);
+        console.log(`Registrados: [${_boletosRegistrados}]`);
+    };
+
+    // Método 2: Registrar boleto
+    this.registrarBoleto = function(numeroBoleto) {
+        // CAPA 1: Verificar si ya entró
+        if (_boletosRegistrados.includes(numeroBoleto)) {
+            console.log(`Error: El boleto ${numeroBoleto} ya ha sido registrado.`);
+            return;
+        }
+
+        // CAPA 2: Verificar si es un boleto real y disponible
+        if (!_boletosDisponibles.includes(numeroBoleto)) {
+            console.log(`Error: El boleto ${numeroBoleto} es inválido o inexistente.`);
+            return;
+        }
+
+        // CAPA 3: Procesamiento de datos (Movimiento de Array)
+        // Usamos !== para QUITAR el boleto de la lista de disponibles
+        _boletosDisponibles = _boletosDisponibles.filter(b => b !== numeroBoleto);
+        _boletosRegistrados.push(numeroBoleto);
+        
+        console.log(`Éxito: Boleto ${numeroBoleto} registrado.`);
+    };
+
+    // Método 3: Regresar boleto (Corrección de errores)
+    this.regresarBoleto = function(numeroBoleto) {
+        if (_boletosRegistrados.includes(numeroBoleto)) {
+            // Lo quitamos de registrados (usando !==)
+            _boletosRegistrados = _boletosRegistrados.filter(b => b !== numeroBoleto);
+            // Lo devolvemos a disponibles
+            _boletosDisponibles.push(numeroBoleto);
+            // Ordenamos para mantener estética
+            _boletosDisponibles.sort((a, b) => a - b);
+            
+            console.log(`Boleto ${numeroBoleto} devuelto a disponibles.`);
+        } else {
+            console.log(`Error: El boleto ${numeroBoleto} no figura como registrado.`);
+        }
+    };
+}
+
+// --- SECUENCIA DE EJECUCIÓN (Según el ejercicio) ---
+
+const concierto = new Evento("Concierto de Paul McCartney", 3, [1, 2, 3, 4, 5]);
+
+concierto.mostrarInformacion();
+
+// Registrar boletos
+concierto.registrarBoleto(2); // Éxito
+concierto.registrarBoleto(3); // Éxito
+concierto.registrarBoleto(2); // Ya registrado
+concierto.registrarBoleto(6); // Inválido
+
+concierto.mostrarInformacion();
+
+// Regresar un boleto registrado
+concierto.regresarBoleto(2); // Boleto regresado: 2
+
+concierto.mostrarInformacion();
+
+// Intentar regresar un boleto no registrado
+concierto.regresarBoleto(6); // No está registrado
+    </script>
+</body>
+</html>

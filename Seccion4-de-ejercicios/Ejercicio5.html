@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio5</title>
+</head>
+<body>
+    <h1>Hola, soy el ejercicio 5</h1>
+    <p>Vamos con el ejercicio ahora mismo.</p>
+    <script>
+       // 1. TU LISTADO DE LIBROS (Entrada)
+    const libros = [
+    {
+        titulo: "Libro A",
+        autor: "Autor A",
+        categoria: "Ficción"
+    },
+    {
+        titulo: "Libro B",
+        autor: "Autor B",
+        anyopublicacion: 2021,
+        numeroDePaginas: 300
+    },
+    {
+        titulo: "Libro C",
+        categoria: "Historia",
+        numeroDePaginas: 150
+    }
+    ];
+
+    // 2. LA LISTA DE LO QUE "DEBE" TENER UN LIBRO
+    const propiedadesRequeridas = [
+    "titulo",
+    "autor",
+    "anyopublicacion",
+    "categoria",
+    "numeroDePaginas"
+    ];
+
+    // 3. FUNCIÓN PARA ESTANDARIZAR
+    function estandarizarBiblioteca(listaDeLibros) {
+    
+    // Bucle para pasar por cada libro del array
+    for (let i = 0; i < listaDeLibros.length; i++) {
+        let libroActual = listaDeLibros[i];
+
+        // Por cada libro, revisamos la lista de requisitos
+        for (let j = 0; j < propiedadesRequeridas.length; j++) {
+            let propiedad = propiedadesRequeridas[j];
+
+            // PREGUNTA LÓGICA: ¿Esta propiedad NO está en el libro?
+            if (!(propiedad in libroActual)) {
+                // Si no está, la agregamos con null
+                libroActual[propiedad] = null;
+            }
+        }
+    }
+}
+    </script>
+</body>
+</html>

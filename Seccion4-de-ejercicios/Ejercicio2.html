@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2</title>
+</head>
+<body>
+    <h1>Hola, Este es el contenido del ejercicio 2</h1>
+    <p>Bienvenidos al ejercicio 2</p>
+    <script>
+        // 📌 CONSTRUCTOR DEL USUARIO
+        function Usuario(nombre, apellido, fechadeNacimiento, direccion, edad, paisDeNacimiento, suscripcionActiva) {
+            this.nombre = nombre;
+            this.apellido = apellido;
+            this.fechaDeNacimiento = fechadeNacimiento;
+            this.direccion = direccion;
+            this.edad = edad;
+            this.paisDeNacimiento = paisDeNacimiento;
+            this.suscripcionActiva = suscripcionActiva;
+        }
+
+        // 👤 CREAR EL USUARIO
+        const Usuario1 = new Usuario(
+            "Chanchito", 
+            "Feliz", 
+            "10 de abril de 1992", 
+            "Av. Siempre Viva 742", 
+            31, 
+            "México", 
+            true
+        );
+
+        console.log("--- USUARIO ORIGINAL ---");
+        console.log(Usuario1);
+
+        // ✅ VALIDACIÓN 1: Verificar si existe la propiedad "suscripcionActiva"
+        // y cambiar su valor (true -> false, false -> true)
+        if ("suscripcionActiva" in Usuario1) {
+            console.log("✅ Propiedad 'suscripcionActiva' EXISTE");
+            Usuario1.suscripcionActiva = !Usuario1.suscripcionActiva; // Invierte el valor
+            console.log("   Cambio: de true a false");
+        }
+
+        // ✅ VALIDACIÓN 2: Verificar si existe la propiedad "direccion"
+        // y borrarla
+        if ("direccion" in Usuario1) {
+            console.log("✅ Propiedad 'direccion' EXISTE");
+            delete Usuario1.direccion; // Borra la propiedad
+            console.log("   Eliminada la propiedad");
+        }
+
+        // ✅ VALIDACIÓN 3: Verificar si existe la propiedad "altura"
+        // y borrarla (si no existe, no entra al if)
+        if ("altura" in Usuario1) {
+            console.log("✅ Propiedad 'altura' EXISTE");
+            delete Usuario1.altura;
+            console.log("   Eliminada la propiedad");
+        } else {
+            console.log("❌ Propiedad 'altura' NO EXISTE (no hay nada que borrar)");
+        }
+
+        // 📊 RESULTADO FINAL
+        console.log("\n--- USUARIO DESPUÉS DE LAS MODIFICACIONES ---");
+        console.log(Usuario1);
+        console.log("\n✨ Cambios realizados:");
+        console.log("- suscripcionActiva cambió de: true → false");
+        console.log("- direccion fue: ELIMINADA");
+        console.log("- altura: NO EXISTÍA (no se eliminó nada)");
+    </script>
+</body>
+</html>

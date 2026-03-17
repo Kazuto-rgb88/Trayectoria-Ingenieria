@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio2</title>
+</head>
+<body>
+    <h1>Hola, bienvenido al ejercicio2</h1>
+    <p>Este es el contenido del ejercicio2</p>
+    <script>
+       // Supongamos que tenemos este array "al revés"
+const listaAlReves = [5, 4, 3, 2, 1, 0];
+
+/**
+ * CAMINO A: El Bucle Tradicional (Hacia adelante)
+ * Se usa para recorrer de 0 hasta el final.
+ * i empieza en 0.
+ * i aumenta con ++.
+ * i debe ser menor que el largo total.
+ */
+console.log("--- Recorriendo hacia adelante ---");
+for (let i = 0; i < listaAlReves.length; i++) {
+    console.log("Índice:", i, "Valor:", listaAlReves[i]);
+}
+
+/**
+ * CAMINO B: El Bucle en Reversa (Hacia atrás)
+ * Es el que usaste en el ejercicio anterior.
+ * i empieza en el último índice (length - 1).
+ * i disminuye con --.
+ * i debe ser mayor o igual a 0.
+ */
+console.log("--- Recorriendo hacia atrás ---");
+for (let i = listaAlReves.length - 1; i >= 0; i--) {
+    console.log("Índice:", i, "Valor:", listaAlReves[i]);
+}
+    </script>
+</body>
+</html>

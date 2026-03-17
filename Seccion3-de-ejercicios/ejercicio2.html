@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Seguridad - Ejercicio 2</title>
+    <script src="ejercicio2.js"></script>
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl border border-slate-700 max-w-md w-full">
+        <h1 class="text-2xl font-bold mb-4 text-blue-400">🛡️ Registro de Usuario</h1>
+        <p class="text-slate-400 mb-6">La seguridad es prioridad en nuestra app. Las contraseñas deben ser robustas.</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Crea tu contraseña:</label>
+                <input type="password" id="passInput" placeholder="Mínimo 12 caracteres" 
+                       class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <button onclick="validarPassword()" 
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition-colors">
+                Verificar Seguridad
+            </button>
+        </div>
+
+        <div id="mensaje" class="mt-6 p-4 rounded-lg hidden">
+            <!-- Aquí aparecerá el resultado -->
+        </div>
+    </div>
+</body>
+</html>

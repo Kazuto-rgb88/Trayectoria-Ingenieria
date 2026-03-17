@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio3</title>
+</head>
+<body>
+    <h1>Ejercicio3</h1>
+    <p>Hola, este es el contenido del ejercicio 3</p>
+    <script>
+        const array = [10, 5, 8];
+        const array1 = [2, 7, 3];
+        function combinadosYOrdenar(arr,arr1) {
+            let combinados = [...arr, ...arr1];
+            return combinados.sort((a, b) => a - b);
+        }
+        const resultado = combinadosYOrdenar(array, array1);
+        console.log(resultado); // imprime el array combinado y ordenado
+    </script>
+</body>
+</html>

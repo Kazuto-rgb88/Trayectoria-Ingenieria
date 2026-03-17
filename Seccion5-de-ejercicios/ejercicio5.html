@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5</title>
+</head>
+<body>
+    <h1>Hola, bienvenido al ejercicio5</h1>
+    <p>Este es el contenido del ejercicio 5</p>
+    <script>
+        const numeros = [0, 1, 0, 2, 3, 0, 12, 0, 5];
+        function movercerosAlFinal(arr) {
+            return arr.sort((a, b) => (a === 0 ? 1 : b === 0 ? -1: 0))
+        };
+        console.log(movercerosAlFinal(numeros));
+    </script>
+</body>
+</html>
